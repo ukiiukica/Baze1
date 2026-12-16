@@ -1,14 +1,15 @@
-export interface Library {
-  id: string;
-  name: string;
-  description: string;
-  version: string;
-  repository: string;
-  npmUrl: string;
-  language: string;
-  topics: string[];
-  stars: number;
-  downloads: number;
-  lastUpdated: string;
-  similarity: number;
+export abstract class Library {
+  constructor(
+    public id: string,
+    public name: string,
+    public description: string,
+    public similarity: number,
+    public url: string,
+    public documentationUrl?: string,
+    public license?: string,
+    public lastUpdated?: string
+  ) {}
+
+  abstract getSource(): string;
+  abstract getAdditionalInfo(): string;
 }

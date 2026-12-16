@@ -2,15 +2,55 @@ import { Injectable } from '@angular/core';
 import { Library } from '../models/library';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment.development';
+import { GithubRepository } from '../models/github-repo';
+import { NpmPackage } from '../models/npm-package';
+import { map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LibraryService {
-  constructor(private http: HttpClient){
+  constructor(private http: HttpClient){  }
+  getAll() {
+  return this.http.get<any[]>(environment.apiUrl).pipe(
+    map(libraries => libraries.map(mapToLibrary))
+  );
+}
+}
 
-  }
-  getAll(){
-    return this.http.get<Library[]>(environment.apiUrl);
+export function mapToLibrary(dto: any): Library {
+  switch (dto.source) {
+    case 'npm':
+      return new NpmPackage(
+        dto.id,
+        dto.name,
+        dto.description,
+        dto.similarity,
+        dto.url,
+        dto.documentationUrl,
+        dto.license,
+        dto.lastUpdated,
+        dto.version,
+        dto.downloads,
+        dto.repositoryUrl
+      );
+
+    case 'github':
+      return new GithubRepository(
+        dto.id,
+        dto.name,
+        dto.description,
+        dto.similarity,
+        dto.url,
+        dto.documentationUrl,
+        dto.license,
+        dto.lastUpdated,
+        dto.stars,
+        dto.language,
+        dto.topics
+      );
+
+    default:
+      throw new Error(`Unknown library source: ${dto.source}`);
   }
 }

@@ -1,37 +1,47 @@
 {
-    "$schema": "./node_modules/json-server/schema.json",
-    
-    "libraries": [
-        {
-        "id": "pdfkit",
-        "name": "pdfkit",
-        "description": "A PDF document generation library for Node.js",
-        "version": "0.17.2",
-        "repository": "https://github.com/foliojs/pdfkit",
-        "npmUrl": "https://www.npmjs.com/package/pdfkit",
-        "language": "JavaScript",
-        "stars": 9500,
-        "downloads": 125000,
-        "lastUpdated": "2026-11-20T10:00:00Z",
-        "topics": ["pdf", "document-generation"],
-        "similarity": 0.92,
-        "maintenanceScore": 0.85
-        },
-        {
-        "id": "pdf-lib",
-        "name": "pdf-lib",
-        "description": "Create and modify PDF documents in JavaScript",
-        "version": "1.17.1",
-        "repository": "https://github.com/Hopding/pdf-lib",
-        "npmUrl": "https://www.npmjs.com/package/pdf-lib",
-        "language": "TypeScript",
-        "stars": 8500,
-        "downloads": 200000,
-        "lastUpdated": "2026-11-15T10:00:00Z",
-        "topics": ["pdf", "pdf-editing"],
-        "similarity": 0.89,
-        "maintenanceScore": 0.90
-        }
-    ]
-
+  "$schema": "./node_modules/json-server/schema.json",
+  "libraries": [
+    {
+      "id": "npm:pdfkit",
+      "source": "npm",
+      "name": "pdfkit",
+      "description": "A PDF document generation library for Node.js",
+      "similarity": 0.92,
+      "url": "https://www.npmjs.com/package/pdfkit",
+      "documentationUrl": "https://pdfkit.org/",
+      "license": "MIT",
+      "lastUpdated": "2026-11-20T10:00:00Z",
+      "version": "0.17.2",
+      "downloads": 125000,
+      "repositoryUrl": "https://github.com/foliojs/pdfkit"
+    },
+    {
+      "id": "npm:pdf-lib",
+      "source": "npm",
+      "name": "pdf-lib",
+      "description": "Create and modify PDF documents in JavaScript",
+      "similarity": 0.89,
+      "url": "https://www.npmjs.com/package/pdf-lib",
+      "documentationUrl": "https://pdf-lib.js.org/",
+      "license": "MIT",
+      "lastUpdated": "2026-11-15T10:00:00Z",
+      "version": "1.17.1",
+      "downloads": 200000,
+      "repositoryUrl": "https://github.com/Hopding/pdf-lib"
+    },
+    {
+      "id": "github:foliojs/pdfkit",
+      "source": "github",
+      "name": "pdfkit",
+      "description": "A PDF document generation library for Node.js",
+      "similarity": 0.92,
+      "url": "https://github.com/foliojs/pdfkit",
+      "documentationUrl": "https://pdfkit.org/",
+      "license": "MIT",
+      "lastUpdated": "2026-11-20T10:00:00Z",
+      "stars": 9500,
+      "language": "JavaScript",
+      "topics": ["pdf", "document-generation"]
+    }
+  ]
 }
