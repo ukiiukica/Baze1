@@ -1,13 +1,25 @@
-<p>searchbar works!</p>
-<mat-form-field>
-    <input matInput placeholder="I want to...">
-</mat-form-field>
- <button matButton="elevated">Search</button>
+<form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+    <mat-form-field>
+        <input matInput placeholder="I want to..." formControlName="query">
+    </mat-form-field>
+    <section>
+        <mat-checkbox labelPosition = "after" formControlName="github">
+            GitHub repositories
+        </mat-checkbox>
+        <mat-checkbox labelPosition = "after" formControlName="npm">
+            NPM packages
+        </mat-checkbox>
+    </section>
+    <button matButton="elevated" type="submit">Search</button>
+</form>
 
- <section>
-    <ul>
-        @for (library of (libraries$ | async); track library.id) {
-            <li><app-library-card [library]="library"></app-library-card></li>
-        }
-    </ul>
- </section>
+<div class="results">
+    @if (searchForm.value.github) {
+        <app-library-column title='GitHub repositories' [libraries]="(libraries$ | async) ?? []">
+        </app-library-column>
+    }
+    @if (searchForm.value.npm) {
+        <app-library-column title="NPM packages" [libraries]="(libraries$ | async) ?? []">
+        </app-library-column>
+    }
+</div>

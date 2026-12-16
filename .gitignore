@@ -7,6 +7,11 @@
 /.angular/
 /.angular-cache/
 
+backend/.agents/
+backend/.claude/
+backend/AGENTS.md
+backend/CLAUDE.md
+
 # Node.js & npm dependencies
 /node_modules/
 npm-debug.log*

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Library } from '../../models/library';
 import { Observable, of } from 'rxjs';
 import { MatCard, MatCardHeader, MatCardTitle, MatCardContent } from '@angular/material/card';
@@ -12,5 +12,7 @@ import { MatCard, MatCardHeader, MatCardTitle, MatCardContent } from '@angular/m
 export class LibraryCard {
   @Input()
   library: Library | null = null;
-
+  @Output()
+  onClick : EventEmitter<Library> = new EventEmitter<Library>();
+  
 }

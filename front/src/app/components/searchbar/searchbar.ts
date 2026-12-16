@@ -4,20 +4,38 @@ import { MatInputModule } from '@angular/material/input';
 import { Library } from '../../models/library';
 import { Observable, of } from 'rxjs';
 import { LibraryService } from '../../services/library-service';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { LibraryColumn } from '../library-column/library-column';
 import { AsyncPipe } from '@angular/common';
-import { LibraryCard } from '../library-card/library-card';
 
 @Component({
   selector: 'app-searchbar',
-  imports: [MatInputModule, MatButton, AsyncPipe, LibraryCard],
+  imports: [MatInputModule, MatButton, MatCheckbox, ReactiveFormsModule, LibraryColumn, AsyncPipe],
   templateUrl: './searchbar.html',
   styleUrl: './searchbar.css',
 })
 export class Searchbar {
-  libraries$: Observable<Library[]> = of([]);
+  
   constructor(private libraryService: LibraryService){}
+  
+  searchForm: FormGroup = new FormGroup({
+    query: new FormControl('', {nonNullable: true}),
+    github: new FormControl(true, {nonNullable: true}),
+    npm: new FormControl(true, {nonNullable: true})
+  });
 
-  ngOnInit():void{
+  libraries$: Observable<Library[]> = of([]);
+
+  onSearch() {
+    const { query, github, npm} = this.searchForm.getRawValue();
+    if(!query.trim() || (!github && !npm)){
+      return;
+    }
+    
     this.libraries$ = this.libraryService.getAll();
+  }
+  
+  ngOnInit():void{
   }
 }
