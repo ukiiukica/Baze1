@@ -10,7 +10,7 @@ export class LibraryService {
   constructor(private http: HttpClient){
 
   }
-  search(query: string){
+  getAll(){
     return this.http.get<Library[]>(environment.apiUrl);
   }
 }
