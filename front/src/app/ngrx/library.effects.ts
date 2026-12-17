@@ -16,26 +16,26 @@ export class LibrariesEffects {
   searchLibraries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(SearchActions.searchLibraries),
-      switchMap(() =>
-        this.libraryService.getAll().pipe(
-          switchMap(libraries => {
+      switchMap(({ query }) =>
+        this.libraryService.search(query, ['npm', 'github']).pipe(
+          map(libraries => {
             const packages = libraries.filter(isNpmPackage);
-
             const repos = libraries.filter(isGithubRepository);
 
-            return from([
+            return [
               NpmPackagesApiActions.searchSuccess({ packages }),
-              GithubReposApiActions.searchSuccess({ repos })
-            ]);
+              GithubReposApiActions.searchSuccess({ repos }),
+            ];
           }),
+          switchMap(actions => from(actions)),
           catchError(error =>
             from([
               NpmPackagesApiActions.searchFailure({
-                error: error.message
+                error: error.message,
               }),
               GithubReposApiActions.searchFailure({
-                error: error.message
-              })
+                error: error.message,
+              }),
             ])
           )
         )
@@ -47,17 +47,19 @@ export class LibrariesEffects {
   searchNpmPackages$ = createEffect(() =>
     this.actions$.pipe(
       ofType(SearchActions.searchNpmPackages),
-      switchMap(() =>
-        this.libraryService.getAll().pipe(
+      switchMap(({ query }) =>
+        this.libraryService.search(query, ['npm']).pipe(
           map(libraries =>
             NpmPackagesApiActions.searchSuccess({
-              packages: libraries.filter(isNpmPackage)
+              packages: libraries.filter(isNpmPackage),
             })
           ),
           catchError(error =>
-            of(NpmPackagesApiActions.searchFailure({
-              error: error.message
-            }))
+            of(
+              NpmPackagesApiActions.searchFailure({
+                error: error.message,
+              })
+            )
           )
         )
       )
@@ -68,17 +70,19 @@ export class LibrariesEffects {
   searchGithubRepos$ = createEffect(() =>
     this.actions$.pipe(
       ofType(SearchActions.searchGithubRepos),
-      switchMap(() =>
-        this.libraryService.getAll().pipe(
+      switchMap(({ query }) =>
+        this.libraryService.search(query, ['github']).pipe(
           map(libraries =>
             GithubReposApiActions.searchSuccess({
-              repos: libraries.filter(isGithubRepository)
+              repos: libraries.filter(isGithubRepository),
             })
           ),
           catchError(error =>
-            of(GithubReposApiActions.searchFailure({
-              error: error.message
-            }))
+            of(
+              GithubReposApiActions.searchFailure({
+                error: error.message,
+              })
+            )
           )
         )
       )

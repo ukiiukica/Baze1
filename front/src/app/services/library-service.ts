@@ -11,11 +11,17 @@ import { map } from 'rxjs';
 })
 export class LibraryService {
   constructor(private http: HttpClient){  }
-  getAll() {
-  return this.http.get<any[]>(environment.apiUrl).pipe(
-    map(libraries => libraries.map(mapToLibrary))
-  );
-}
+  search(query: string, sources: string[]) {
+    return this.http.post<any[]>(
+      `${environment.apiUrl}/search`,
+      {
+        query,
+        sources,
+      }
+    ).pipe(
+      map(libraries => libraries.map(mapToLibrary))
+    );
+  }
 }
 
 export function mapToLibrary(dto: any): Library {
