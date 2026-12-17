@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { Library } from '../../models/library';
@@ -8,6 +8,10 @@ import { MatCheckbox } from '@angular/material/checkbox';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { LibraryColumn } from '../library-column/library-column';
 import { AsyncPipe } from '@angular/common';
+import { Store } from '@ngrx/store';
+import { SearchActions } from '../../ngrx/library.actions';
+import { selectAllNpmPackages } from '../../ngrx/npm-packages/npm-packages.selector';
+import { selectAllGithubRepos } from '../../ngrx/github-repos/github-repos.selector';
 
 @Component({
   selector: 'app-searchbar',
@@ -16,26 +20,40 @@ import { AsyncPipe } from '@angular/common';
   styleUrl: './searchbar.css',
 })
 export class Searchbar {
-  
-  constructor(private libraryService: LibraryService){}
-  
+  private store = inject(Store);
+
   searchForm: FormGroup = new FormGroup({
     query: new FormControl('', {nonNullable: true}),
     github: new FormControl(true, {nonNullable: true}),
     npm: new FormControl(true, {nonNullable: true})
   });
 
-  libraries$: Observable<Library[]> = of([]);
-
   onSearch() {
     const { query, github, npm} = this.searchForm.getRawValue();
     if(!query.trim() || (!github && !npm)){
       return;
     }
+
+    if (github && npm) {
+      this.store.dispatch(
+        SearchActions.searchLibraries({ query })
+      );
+    }
+    else if (npm) {
+      this.store.dispatch(
+        SearchActions.searchNpmPackages({ query })
+      );
+    }
+    else if (github) {
+      this.store.dispatch(
+        SearchActions.searchGithubRepos({ query })
+      );
+    }
     
-    this.libraries$ = this.libraryService.getAll();
   }
   
-  ngOnInit():void{
-  }
+  
+  npmPackages$ = this.store.select(selectAllNpmPackages);
+  githubRepos$ = this.store.select(selectAllGithubRepos);
+  
 }

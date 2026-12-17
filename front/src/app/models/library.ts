@@ -13,3 +13,4 @@ export abstract class Library {
   abstract getSource(): string;
   abstract getAdditionalInfo(): string;
 }
+

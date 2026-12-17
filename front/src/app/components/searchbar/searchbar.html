@@ -15,11 +15,11 @@
 
 <div class="results">
     @if (searchForm.value.github) {
-        <app-library-column title='GitHub repositories' [libraries]="(libraries$ | async) ?? []">
+        <app-library-column title='GitHub repositories' [libraries]="(githubRepos$ | async) ?? []">
         </app-library-column>
     }
     @if (searchForm.value.npm) {
-        <app-library-column title="NPM packages" [libraries]="(libraries$ | async) ?? []">
+        <app-library-column title="NPM packages" [libraries]="(npmPackages$ | async) ?? []">
         </app-library-column>
     }
 </div>
